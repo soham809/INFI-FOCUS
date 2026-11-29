@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infi-Focus Pro — Infinite Focus. Zero Distractions.</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dash-layout">
+    <!-- 1. Left Navigation Rail (Sidebar) -->
+    <aside class="sidebar-rail">
+      <div class="rail-header">
+        <div class="rail-brand">
+          <div class="rail-logo">
+            <svg viewBox="0 0 44 24" fill="none">
+              <path d="M15 12C15 7.58172 11.6421 4 7.5 4C3.91015 4 2 6.5 2 12C2 17.5 3.91015 20 7.5 20C11.6421 20 15 16.4183 15 12ZM15 12C15 16.4183 18.3579 20 22.5 20C26.0899 20 28 17.5 28 12C28 6.5 26.0899 4 22.5 4C18.3579 4 15 7.58172 15 12Z" transform="translate(7, 0)" stroke="url(#rail-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="rail-grad" x1="0" y1="0" x2="44" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#10B981" />
+                  <stop offset="0.5" stop-color="#6366F1" />
+                  <stop offset="1" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="rail-title">Infi-Focus <span class="rail-pro-badge">PRO</span></div>
+            <div class="rail-tagline">Infinite Focus. Zero Distractions.</div>
+            <span class="rail-infiverse-badge">PART OF INFI-VERSE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Views -->
+      <nav class="rail-nav">
+        <button class="rail-tab-btn active" data-view="view-overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Command Overview</span>
+        </button>
+
+        <button class="rail-tab-btn" data-view="view-whitelist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span>Study Websites</span>
+        </button>
+
+        <button class="rail-tab-btn" data-view="view-youtube">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+          </svg>
+          <span>YouTube Study Hub</span>
+        </button>
+
+        <button class="rail-tab-btn" data-view="view-shield">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Distraction Shield</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Mini Focus Widget -->
+      <div class="rail-mini-timer">
+        <div class="mini-timer-head">
+          <div class="mini-timer-status" id="sidebar-status-indicator">
+            <span class="timer-dot"></span>
+            <span id="sidebar-status-label">Standby</span>
+          </div>
+          <span class="strict-pill-badge" id="sidebar-strict-badge">UNBREAKABLE</span>
+        </div>
+        <div class="mini-timer-digits" id="sidebar-timer-digits">45:00</div>
+        <div class="mini-timer-caption" id="sidebar-timer-caption">Ready for Deep Work</div>
+        <button class="mini-timer-cta" id="sidebar-timer-btn">Start 45m Session</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="dash-stage">
+      <header class="stage-topbar">
+        <div>
+          <h1 class="stage-heading" id="view-title">Command Overview & Bento Analytics</h1>
+          <p class="stage-caption" id="view-desc">Monitor live focus metrics, study streaks, and manage your distraction-free workspace.</p>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-power-btn active" id="dashboard-power-btn" title="Toggle Infi-Focus Master Shield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+              <line x1="12" y1="2" x2="12" y2="12"/>
+            </svg>
+            <span id="dashboard-power-text">App: ON</span>
+          </button>
+          <div class="lock-shield-indicator locked" id="topbar-lock-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span id="topbar-lock-text">Unbreakable Focus Lock</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dash-toast hidden" id="dash-toast"></div>
+
+      <!-- VIEW 1: COMMAND OVERVIEW & BENTO STATS -->
+      <section class="stage-view active" id="view-overview">
+        <!-- Hero Focus Controller -->
+        <div class="hero-focus-card">
+          <div class="hero-card-left">
+            <div class="hero-pill-badge">FOCUS SESSION CONTROL</div>
+            <h2 class="hero-heading" id="hero-heading">Deep Work Sanctuary</h2>
+            <p class="hero-desc">When active, all non-whitelisted websites are intercepted, YouTube is strictly restricted to approved creators, and all short-form videos are eradicated. Once started, sessions are 100% unbreakable until 00:00.</p>
+            <div class="hero-presets">
+              <button class="hero-preset-btn active" data-mins="25">25m Pomodoro</button>
+              <button class="hero-preset-btn" data-mins="45">45m Deep</button>
+              <button class="hero-preset-btn" data-mins="60">60m Block</button>
+              <button class="hero-preset-btn" data-mins="90">90m Ultra</button>
+              <button class="hero-preset-btn" id="hero-chip-custom" data-mins="custom">Custom</button>
+            </div>
+            <div class="hero-custom-input-box hidden" id="hero-custom-input-box">
+              <button type="button" class="custom-step-btn" id="hero-custom-minus" title="Subtract 5 mins">−5m</button>
+              <div class="custom-input-wrap">
+                <input type="number" id="hero-custom-mins-field" min="1" max="360" value="45">
+                <span>minutes</span>
+              </div>
+              <button type="button" class="custom-step-btn" id="hero-custom-plus" title="Add 5 mins">+5m</button>
+            </div>
+
+            <!-- Anti-Cheat Status Banner -->
+            <div class="hero-strict-toggle-box">
+              <div class="hero-strict-info">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-strict-icon">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <div>
+                  <strong>Strict Anti-Cheat Lock</strong>
+                  <span id="hero-strict-desc">Enforced — Zero early stops allowed once active</span>
+                </div>
+              </div>
+              <span class="unbreakable-shield-badge">100% UNBREAKABLE</span>
+            </div>
+          </div>
+          <div class="hero-card-right">
+            <div class="hero-live-pill" id="hero-live-pill">● Standby Mode</div>
+            <div class="hero-countdown" id="hero-countdown">45:00</div>
+            <button class="hero-action-btn" id="hero-action-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>Start Infi-Focus Session</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Bento Stat Cards -->
+        <div class="bento-grid">
+          <!-- Card 1: Streak -->
+          <div class="bento-tile">
+            <div class="bento-head">
+              <span class="bento-tile-title">Daily Study Streak</span>
+              <div class="bento-icon-box text-emerald">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2c1.1 0 2 .9 2 2 0 .74-.4 1.38-1 1.72v1.56c2.32.61 4 2.7 4 5.22 0 3.03-2.47 5.5-5.5 5.5S6 15.53 6 12.5c0-2.52 1.68-4.61 4-5.22V5.72C9.4 5.38 9 4.74 9 4c0-1.1.9-2 2-2h1z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-metric" id="metric-streak">1 Day</div>
+            <div class="streak-dots" id="streak-dots">
+              <span class="streak-dot active" title="Monday">M</span>
+              <span class="streak-dot active" title="Tuesday">T</span>
+              <span class="streak-dot active" title="Wednesday">W</span>
+              <span class="streak-dot active" title="Thursday">T</span>
+              <span class="streak-dot active" title="Friday">F</span>
+              <span class="streak-dot" title="Saturday">S</span>
+              <span class="streak-dot" title="Sunday">S</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Focus Hours -->
+          <div class="bento-tile">
+            <div class="bento-head">
+              <span class="bento-tile-title">Total Focus Hours</span>
+              <div class="bento-icon-box text-indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-metric" id="metric-hours">0.0h</div>
+            <div class="bento-subtext" id="metric-today-mins">Today: 0 minutes focused</div>
+          </div>
+
+          <!-- Card 3: Shorts Eradicated -->
+          <div class="bento-tile">
+            <div class="bento-head">
+              <span class="bento-tile-title">Shorts & Reels Eradicated</span>
+              <div class="bento-icon-box text-rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-metric text-rose" id="metric-shorts">0</div>
+            <div class="bento-subtext">Attention loops prevented</div>
+          </div>
+
+          <!-- Card 4: Distractions Intercepted -->
+          <div class="bento-tile">
+            <div class="bento-head">
+              <span class="bento-tile-title">Distractions Intercepted</span>
+              <div class="bento-icon-box text-rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-metric text-rose" id="metric-sites-blocked">0</div>
+            <div class="bento-subtext">Sites & unapproved videos</div>
+          </div>
+        </div>
+
+        <!-- Live Feed: Last 10 Blocked Attempts -->
+        <div class="feed-glass-card">
+          <div class="feed-header">
+            <div>
+              <div class="feed-title">Live Distraction Interception Feed</div>
+              <div class="feed-caption">Real-time log of blocked algorithmic distractions and unapproved URLs.</div>
+            </div>
+            <button class="btn-subtle-danger" id="clear-feed-btn">Clear Feed</button>
+          </div>
+          <div class="table-wrap">
+            <table class="feed-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Category</th>
+                  <th>Target Destination</th>
+                  <th>Shield Action</th>
+                </tr>
+              </thead>
+              <tbody id="feed-table-body">
+                <tr>
+                  <td colspan="4" class="feed-empty">No distraction attempts recorded yet. Your focus is completely pristine!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: STUDY WEBSITES WHITELIST -->
+      <section class="stage-view" id="view-whitelist">
+        <!-- Smart URL Input Bar -->
+        <div class="input-card-glass">
+          <form class="smart-input-form" id="whitelist-form">
+            <div class="smart-input-group flex-3">
+              <label for="domain-input">Website URL or Domain</label>
+              <input type="text" id="domain-input" placeholder="e.g. leetcode.com/problems/ or https://pw.live" required>
+            </div>
+            <div class="smart-input-group flex-1">
+              <label for="category-select">Category</label>
+              <select id="category-select">
+                <option value="Coding">Coding</option>
+                <option value="Lectures">Lectures</option>
+                <option value="Docs & PDF">Docs & PDF</option>
+                <option value="Research">Research</option>
+                <option value="General" selected>General</option>
+              </select>
+            </div>
+            <div class="smart-input-group flex-2">
+              <label for="title-input">Display Title</label>
+              <input type="text" id="title-input" placeholder="Optional custom label">
+            </div>
+            <button type="submit" class="btn-gradient" id="btn-add-site">+ Add to Whitelist</button>
+          </form>
+
+          <!-- 1-Click Study Preset Chips -->
+          <div class="preset-chips-bar">
+            <span class="preset-bar-label">1-Click Study Presets:</span>
+            <div class="chips-flex">
+              <button type="button" class="preset-pill-btn" data-domain="wikipedia.org" data-cat="Research" data-title="Wikipedia">+ Wikipedia</button>
+              <button type="button" class="preset-pill-btn" data-domain="leetcode.com" data-cat="Coding" data-title="LeetCode">+ LeetCode</button>
+              <button type="button" class="preset-pill-btn" data-domain="pw.live" data-cat="Lectures" data-title="Physics Wallah">+ PhysicsWallah</button>
+              <button type="button" class="preset-pill-btn" data-domain="github.com" data-cat="Coding" data-title="GitHub">+ GitHub</button>
+              <button type="button" class="preset-pill-btn" data-domain="stackoverflow.com" data-cat="Coding" data-title="Stack Overflow">+ StackOverflow</button>
+              <button type="button" class="preset-pill-btn" data-domain="docs.google.com" data-cat="Docs & PDF" data-title="Google Docs">+ Google Docs</button>
+              <button type="button" class="preset-pill-btn" data-domain="chatgpt.com" data-cat="Research" data-title="ChatGPT">+ ChatGPT</button>
+              <button type="button" class="preset-pill-btn" data-domain="geeksforgeeks.org" data-cat="Coding" data-title="GeeksforGeeks">+ GeeksforGeeks</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-controls">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="filter-sites-input" placeholder="Search whitelisted domains...">
+          </div>
+          <div class="cat-filter-chips">
+            <button type="button" class="cat-pill active" data-cat="all">All</button>
+            <button type="button" class="cat-pill" data-cat="Coding">Coding</button>
+            <button type="button" class="cat-pill" data-cat="Lectures">Lectures</button>
+            <button type="button" class="cat-pill" data-cat="Research">Research</button>
+            <button type="button" class="cat-pill" data-cat="Docs & PDF">Docs & PDF</button>
+            <button type="button" class="cat-pill" data-cat="General">General</button>
+          </div>
+          <div class="count-pill" id="sites-counter">0 Domains Whitelisted</div>
+        </div>
+
+        <!-- Visual Bento Cards Grid -->
+        <div class="bento-cards-grid" id="sites-grid"></div>
+      </section>
+
+      <!-- VIEW 3: YOUTUBE STUDY CHANNEL HUB -->
+      <section class="stage-view" id="view-youtube">
+        <!-- YouTube Hub Tabs -->
+        <div class="yt-hub-tabs">
+          <button class="yt-hub-tab active" data-tab="my-channels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            My Channels
+          </button>
+          <button class="yt-hub-tab" data-tab="discover">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Discover Study Channels (60+ Directory)
+          </button>
+        </div>
+
+        <!-- TAB 1: My Channels -->
+        <div class="yt-tab-panel active" id="tab-my-channels">
+          <!-- Smart Channel Input Bar -->
+          <div class="input-card-glass">
+            <form class="smart-input-form" id="channel-form">
+              <div class="smart-input-group flex-3">
+                <label for="channel-input">YouTube Channel Handle, Name, or URL</label>
+                <input type="text" id="channel-input" placeholder="e.g. @PhysicsWallah or youtube.com/@3blue1brown" required>
+              </div>
+              <div class="smart-input-group flex-2">
+                <label for="channel-name-field">Display Title (Optional)</label>
+                <input type="text" id="channel-name-field" placeholder="Channel display name">
+              </div>
+              <button type="submit" class="btn-gradient" id="btn-add-channel">+ Whitelist Creator</button>
+            </form>
+
+            <!-- 1-Click Educational Channel Presets -->
+            <div class="preset-chips-bar">
+              <span class="preset-bar-label">Quick Add Presets:</span>
+              <div class="chips-flex">
+                <button type="button" class="preset-pill-btn" data-handle="@PhysicsWallah" data-name="Physics Wallah">+ @PhysicsWallah</button>
+                <button type="button" class="preset-pill-btn" data-handle="@MITOpenCourseWare" data-name="MIT OpenCourseWare">+ @MITOpenCourseWare</button>
+                <button type="button" class="preset-pill-btn" data-handle="@freecodecamp" data-name="freeCodeCamp">+ @freecodecamp</button>
+                <button type="button" class="preset-pill-btn" data-handle="@3blue1brown" data-name="3Blue1Brown">+ @3blue1brown</button>
+                <button type="button" class="preset-pill-btn" data-handle="@NesoAcademy" data-name="Neso Academy">+ @NesoAcademy</button>
+                <button type="button" class="preset-pill-btn" data-handle="@GateSmashers" data-name="Gate Smashers">+ @GateSmashers</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter bar -->
+          <div class="filter-controls">
+            <div class="search-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="filter-channels-input" placeholder="Search approved educational channels...">
+            </div>
+            <div class="count-pill" id="channels-counter">0 Channels Approved</div>
+          </div>
+
+          <!-- Channel Cards Grid -->
+          <div class="bento-cards-grid" id="channels-grid"></div>
+        </div>
+
+        <!-- TAB 2: Discover Study Channels -->
+        <div class="yt-tab-panel" id="tab-discover">
+          <div class="discover-header">
+            <div class="discover-search-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="discover-search-input" placeholder="Search study channels by name, topic, or subject...">
+            </div>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="discover-cat-row">
+            <button class="disc-cat-pill active" data-disc-cat="all">🌐 All</button>
+            <button class="disc-cat-pill" data-disc-cat="coding">💻 Coding &amp; CS</button>
+            <button class="disc-cat-pill" data-disc-cat="math">📐 Math &amp; Physics</button>
+            <button class="disc-cat-pill" data-disc-cat="jee-neet">🎯 JEE / NEET</button>
+            <button class="disc-cat-pill" data-disc-cat="science">🔬 Science</button>
+            <button class="disc-cat-pill" data-disc-cat="language">📖 Language &amp; Writing</button>
+            <button class="disc-cat-pill" data-disc-cat="business">📊 Business &amp; Finance</button>
+            <button class="disc-cat-pill" data-disc-cat="design">🎨 Design &amp; UX</button>
+            <button class="disc-cat-pill" data-disc-cat="gate">🛠️ GATE / Engineering</button>
+            <button class="disc-cat-pill" data-disc-cat="upsc">🏛️ UPSC &amp; GK</button>
+          </div>
+
+          <!-- Discover Channels Grid -->
+          <div class="discover-channels-grid" id="discover-channels-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: DISTRACTION SHIELD MATRIX -->
+      <section class="stage-view" id="view-shield">
+        <div class="matrix-grid">
+          <!-- Toggle Card 0: Complete YouTube Blackout -->
+          <div class="matrix-card highlight-blackout">
+            <div class="matrix-head">
+              <div class="matrix-icon rose">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                </svg>
+              </div>
+              <div class="matrix-info">
+                <div class="matrix-title">Block YouTube Completely (All Videos Off)</div>
+                <div class="matrix-desc">Shuts down all YouTube access entirely (Homepage, Videos, Channels) and redirects to Blocked Sanctuary.</div>
+              </div>
+              <label class="switch-toggle">
+                <input type="checkbox" id="matrix-toggle-blockyt">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggle Card 1: Shorts -->
+          <div class="matrix-card">
+            <div class="matrix-head">
+              <div class="matrix-icon rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              </div>
+              <div class="matrix-info">
+                <div class="matrix-title">YouTube Shorts Eradicator</div>
+                <div class="matrix-desc">Blocks /shorts/* URLs instantly and purges Shorts recommendation shelves from YouTube.</div>
+              </div>
+              <label class="switch-toggle">
+                <input type="checkbox" id="matrix-toggle-shorts">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggle Card 2: Reels -->
+          <div class="matrix-card">
+            <div class="matrix-head">
+              <div class="matrix-icon rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </div>
+              <div class="matrix-info">
+                <div class="matrix-title">Instagram & Facebook Reels Blocker</div>
+                <div class="matrix-desc">Intercepts and redirects /reels/* and /reel/* links across Meta platforms.</div>
+              </div>
+              <label class="switch-toggle">
+                <input type="checkbox" id="matrix-toggle-reels">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggle Card 3: YouTube Home Sanitizer -->
+          <div class="matrix-card">
+            <div class="matrix-head">
+              <div class="matrix-icon emerald">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                </svg>
+              </div>
+              <div class="matrix-info">
+                <div class="matrix-title">YouTube Homepage Sanitizer</div>
+                <div class="matrix-desc">Replaces the algorithmic home feed with an Infi-Focus Study Sanctuary portal featuring lecture search.</div>
+              </div>
+              <label class="switch-toggle">
+                <input type="checkbox" id="matrix-toggle-homefeed">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggle Card 4: Watch Page Focus Mode -->
+          <div class="matrix-card">
+            <div class="matrix-head">
+              <div class="matrix-icon indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div class="matrix-info">
+                <div class="matrix-title">Watch Page Focus Mode</div>
+                <div class="matrix-desc">Hides recommendation sidebars (#secondary), comments (#comments), and end-screen cards during study.</div>
+              </div>
+              <label class="switch-toggle">
+                <input type="checkbox" id="matrix-toggle-watchfocus">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Permanent Distraction Blacklist Manager -->
+          <div class="matrix-card full-width">
+            <div class="matrix-head">
+              <div class="matrix-icon rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                </svg>
+              </div>
+              <div class="matrix-info">
+                <div class="matrix-title">Always-On Distraction Blacklist</div>
+                <div class="matrix-desc">Permanently blocked 24/7 even outside active study sessions.</div>
+              </div>
+              <label class="switch-toggle">
+                <input type="checkbox" id="matrix-toggle-blacklist">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="blacklist-zone">
+              <form class="blacklist-form" id="blacklist-form">
+                <input type="text" id="blacklist-input" placeholder="e.g. twitter.com, reddit.com" required>
+                <button type="submit" class="btn-subtle">+ Add Blacklisted Domain</button>
+              </form>
+              <div class="blacklist-tags-grid" id="blacklist-tags-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

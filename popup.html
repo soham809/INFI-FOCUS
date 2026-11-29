@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infi-Focus</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-canvas">
+
+    <!-- ===== TOP NAV BAR ===== -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="brand-logo-wrap">
+          <svg class="brand-infinity" viewBox="0 0 44 24" fill="none">
+            <path d="M15 12C15 7.58172 11.6421 4 7.5 4C3.91015 4 2 6.5 2 12C2 17.5 3.91015 20 7.5 20C11.6421 20 15 16.4183 15 12ZM15 12C15 16.4183 18.3579 20 22.5 20C26.0899 20 28 17.5 28 12C28 6.5 26.0899 4 22.5 4C18.3579 4 15 7.58172 15 12Z" transform="translate(7, 0)" stroke="url(#ig1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="ig1" x1="0" y1="0" x2="44" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/>
+                <stop offset="0.5" stop-color="#6366F1"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-name">Infi<span class="brand-accent">·</span>Focus</span>
+          <span class="infiverse-badge">PART OF INFI-VERSE</span>
+        </div>
+      </div>
+
+      <div class="status-pill" id="status-pill">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="status-text">Standby</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-app-toggle" title="Toggle Infi-Focus ON/OFF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+            <line x1="12" y1="2" x2="12" y2="12"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-strict-info" title="Unbreakable Focus Lock — All sessions are locked">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-expand-dash" title="Open Full Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== CIRCULAR TIMER RING ===== -->
+    <section class="timer-stage" id="timer-stage">
+      <div class="timer-ring-wrap">
+        <div class="ambient-glow" id="ambient-glow"></div>
+        <svg class="ring-svg" viewBox="0 0 220 220">
+          <circle class="ring-track" cx="110" cy="110" r="95"/>
+          <circle class="ring-fill" id="ring-fill" cx="110" cy="110" r="95"/>
+        </svg>
+        <div class="ring-center">
+          <div class="timer-display" id="timer-display">45:00</div>
+          <div class="timer-badge" id="timer-badge">READY TO FOCUS</div>
+        </div>
+      </div>
+
+      <!-- Duration Selector Chips -->
+      <div class="chip-row" id="chip-row">
+        <button class="chip" data-mins="25">25m</button>
+        <button class="chip active" data-mins="45">45m</button>
+        <button class="chip" data-mins="60">60m</button>
+        <button class="chip" data-mins="90">90m</button>
+        <button class="chip" data-mins="custom">Custom</button>
+      </div>
+
+      <!-- Custom Duration Stepper -->
+      <div class="custom-row hidden" id="custom-row">
+        <button class="step-btn" id="btn-step-minus">−5m</button>
+        <div class="custom-input-wrap">
+          <input type="number" id="custom-mins" min="1" max="360" value="45">
+          <span>min</span>
+        </div>
+        <button class="step-btn" id="btn-step-plus">+5m</button>
+      </div>
+
+      <!-- Primary CTA Button -->
+      <button class="cta-btn" id="cta-btn">
+        <span class="cta-btn-icon" id="cta-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </span>
+        <span id="cta-label">Start Infi-Focus Session</span>
+      </button>
+    </section>
+
+    <!-- ===== SMART CONTEXT TAB DOCK ===== -->
+    <section class="tab-dock">
+      <div class="dock-label">Current Tab</div>
+      <div class="dock-card">
+        <div class="dock-info">
+          <img class="dock-favicon" id="dock-favicon" src="icons/icon-16.png" alt="">
+          <div class="dock-text">
+            <div class="dock-domain" id="dock-domain">Checking tab…</div>
+            <div class="dock-status" id="dock-status">Ready to whitelist</div>
+          </div>
+        </div>
+        <button class="dock-btn" id="dock-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span id="dock-btn-label">Whitelist</span>
+        </button>
+      </div>
+      <div class="dock-toast hidden" id="dock-toast"></div>
+    </section>
+
+    <!-- ===== BENTO MINI METRICS ===== -->
+    <section class="bento-row">
+      <div class="bento-card">
+        <div class="bento-top">
+          <svg class="bento-icon indigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="bento-badge indigo" id="streak-badge">1d streak</span>
+        </div>
+        <div class="bento-num" id="focus-time">0m</div>
+        <div class="bento-desc">Today's Focus</div>
+      </div>
+      <div class="bento-card">
+        <div class="bento-top">
+          <svg class="bento-icon rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="bento-badge rose" id="shield-badge">Shield ON</span>
+        </div>
+        <div class="bento-num rose" id="blocked-count">0</div>
+        <div class="bento-desc">Distractions Blocked</div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK SHIELD BAR ===== -->
+    <footer class="shield-bar">
+      <button class="shield-pill" id="pill-shorts" title="YouTube Shorts Block">
+        <span class="pill-dot"></span><span>Shorts</span>
+      </button>
+      <button class="shield-pill" id="pill-reels" title="Instagram/FB Reels Block">
+        <span class="pill-dot"></span><span>Reels</span>
+      </button>
+      <button class="shield-pill" id="pill-cleanyt" title="Clean YouTube Feed">
+        <span class="pill-dot"></span><span>Clean YT</span>
+      </button>
+      <button class="shield-pill" id="pill-blockyt" title="Block All YouTube">
+        <span class="pill-dot"></span><span>Block YT</span>
+      </button>
+    </footer>
+
+  </div><!-- /.popup-canvas -->
+  <script src="popup.js"></script>
+</body>
+</html>

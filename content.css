@@ -1,0 +1,504 @@
+/**
+ * Infi-Focus v2.0 — Content CSS
+ * YouTube/Instagram/Facebook sanitizer, overlay, portal, and badge styles.
+ * Injected at document_start for zero-flash content cleanup.
+ */
+
+/* =====================================================================
+   1. STRICT YOUTUBE FOCUS SANITIZER (`infi-focus-active`)
+   Applied to document.documentElement when sessionState.isActive === true.
+   Completely eradicates all algorithmic distractions:
+   - Homepage algorithmic feed
+   - Watch page sidebar recommendations (#secondary, #related)
+   - Comments section (#comments)
+   - End-screen video overlays (.ytp-ce-element, etc.)
+   - Distracting side panel tabs (Explore, Trending, Gaming, News, Sports)
+   Student sees ONLY the lecture video and clean study interface.
+===================================================================== */
+
+/* 1a. Homepage Algorithmic Feed Eradication */
+html.infi-focus-active ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html.infi-focus-active ytd-browse[page-subtype="home"] #contents.ytd-rich-grid-renderer,
+html.infi-focus-active ytd-browse[page-subtype="home"] #chips-wrapper,
+html.infi-focus-active ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+html.infi-focus-active ytd-browse[page-subtype="home"] ytd-banner-promo-renderer,
+html.infi-focus-active ytd-browse[page-subtype="home"] ytd-statement-banner-renderer,
+html.infi-focus-active ytd-browse[page-subtype="home"] ytd-rich-section-renderer,
+html.infi-hide-home-feed ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html.infi-hide-home-feed ytd-browse[page-subtype="home"] #contents.ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* 1b. Watch Page Sidebar Recommendations Eradication */
+html.infi-focus-active #secondary.ytd-watch-flexy,
+html.infi-focus-active #related.ytd-watch-flexy,
+html.infi-focus-active #related,
+html.infi-focus-active ytd-watch-next-secondary-results-renderer,
+html.infi-focus-active ytd-item-section-renderer[section-identifier="related-items"],
+html.infi-focus-active #secondary-inner.ytd-watch-flexy,
+html.infi-focus-active ytd-watch-flexy[flexy] #secondary,
+html.infi-hide-sidebar #secondary.ytd-watch-flexy,
+html.infi-hide-sidebar #related.ytd-watch-flexy,
+html.infi-hide-sidebar ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+/* Center and maximize lecture video when recommendations sidebar is removed */
+html.infi-focus-active ytd-watch-flexy[flexy] #primary,
+html.infi-hide-sidebar ytd-watch-flexy[flexy] #primary {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+}
+
+html.infi-focus-active ytd-watch-flexy[flexy] #columns,
+html.infi-hide-sidebar ytd-watch-flexy[flexy] #columns {
+  justify-content: center !important;
+}
+
+/* 1c. Comments Section Eradication */
+html.infi-focus-active #comments.ytd-watch-flexy,
+html.infi-focus-active ytd-comments#comments,
+html.infi-focus-active ytd-item-section-renderer#sections,
+html.infi-focus-active ytd-comments,
+html.infi-focus-active ytd-engagement-panel-section-list-renderer[target-id="comments-section"],
+html.infi-hide-comments #comments.ytd-watch-flexy,
+html.infi-hide-comments ytd-comments#comments {
+  display: none !important;
+}
+
+/* 1d. End-Screen Video Overlays Eradication */
+html.infi-focus-active .ytp-ce-element,
+html.infi-focus-active .ytp-ce-video,
+html.infi-focus-active .ytp-ce-channel,
+html.infi-focus-active .ytp-ce-playlist,
+html.infi-focus-active .ytp-endscreen-element,
+html.infi-focus-active .html5-endscreen,
+html.infi-focus-active .ytp-endscreen-content,
+html.infi-focus-active .ytp-ce-covering-overlay,
+html.infi-hide-endscreens .ytp-ce-element,
+html.infi-hide-endscreens .ytp-endscreen-element,
+html.infi-hide-endscreens .html5-endscreen {
+  display: none !important;
+}
+
+/* 1e. Distracting Side Panel Tabs Eradication (Explore, Trending, Gaming, News, Sports, Music, Podcasts) */
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/gaming"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/explore"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/trending"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/news"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/sports"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/podcasts"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/music"]),
+html.infi-focus-active ytd-guide-entry-renderer:has(a[href*="/movies"]),
+html.infi-focus-active ytd-mini-guide-entry-renderer[aria-label="Explore"],
+html.infi-focus-active ytd-mini-guide-entry-renderer[aria-label="Trending"],
+html.infi-focus-active ytd-mini-guide-entry-renderer[aria-label="Gaming"],
+html.infi-focus-active a[href*="/gaming"],
+html.infi-focus-active a[href*="/feed/trending"],
+html.infi-focus-active a[href*="/feed/explore"],
+html.infi-focus-active a[href*="/channel/UCEgdi0XIXXZ-qJOFPf4JSKw"],
+html.infi-focus-active a[href*="/channel/UCYfdidRxbB8Qhf0Nx7ioOYw"],
+html.infi-hide-tabs ytd-guide-entry-renderer a[href="/gaming"],
+html.infi-hide-tabs ytd-guide-entry-renderer a[href="/feed/explore"],
+html.infi-hide-tabs ytd-guide-entry-renderer a[href="/news"],
+html.infi-hide-tabs ytd-guide-entry-renderer a[href="/sports"] {
+  display: none !important;
+}
+
+/* 1f. Distracting Merch, Shopping, and Sponsored Shelves */
+html.infi-focus-active ytd-merch-shelf-renderer,
+html.infi-focus-active ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+html.infi-focus-active ytd-ad-slot-renderer,
+html.infi-focus-active #donation-shelf,
+html.infi-focus-active #ticket-shelf {
+  display: none !important;
+}
+
+/* =====================================================================
+   2. SHORTS & REELS ERADICATION (Always-On)
+===================================================================== */
+a[title="Shorts"],
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+ytd-video-renderer:has([overlay-style="SHORTS"]),
+html.infi-focus-active ytd-reel-shelf-renderer,
+html.infi-focus-active ytd-rich-shelf-renderer[is-shorts] {
+  display: none !important;
+}
+
+/* =====================================================================
+   3. VERIFIED STUDY CHANNEL BADGE
+===================================================================== */
+.infifocus-verified-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 3px 10px !important;
+  margin-left: 8px !important;
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5) !important;
+  border: 1px solid #6EE7B7 !important;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #059669 !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  box-shadow: 0 1px 4px rgba(16,185,129,0.15) !important;
+}
+
+.infifocus-verified-badge svg {
+  width: 11px !important;
+  height: 11px !important;
+  fill: #059669 !important;
+  flex-shrink: 0 !important;
+}
+
+/* =====================================================================
+   4. YOUTUBE CHANNEL BLOCKER OVERLAY
+===================================================================== */
+#infifocus-yt-blocker-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  background: rgba(10, 14, 28, 0.94) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+}
+
+.infi-overlay-card {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 24px !important;
+  padding: 40px 36px !important;
+  max-width: 480px !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 18px !important;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6) !important;
+  text-align: center !important;
+}
+
+.infi-overlay-icon-wrap {
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: 50% !important;
+  background: rgba(244,63,94,0.1) !important;
+  border: 1.5px solid rgba(244,63,94,0.3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.infi-overlay-icon-wrap svg {
+  width: 34px !important;
+  height: 34px !important;
+  stroke: #FCA5A5 !important;
+  fill: none !important;
+}
+
+.infi-overlay-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #CBD5E1 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.infi-overlay-brand-infinity {
+  width: 28px !important;
+  height: 16px !important;
+}
+
+.infi-overlay-title {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #F1F5F9 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.infi-overlay-subtitle {
+  font-size: 14px !important;
+  color: #94A3B8 !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+.infi-channel-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  background: rgba(244,63,94,0.08) !important;
+  border: 1px solid rgba(244,63,94,0.25) !important;
+  border-radius: 9999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #FCA5A5 !important;
+  max-width: 100% !important;
+}
+
+.infi-channel-pill svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: #FCA5A5 !important;
+  flex-shrink: 0 !important;
+}
+
+.infi-overlay-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.infi-btn {
+  padding: 12px 20px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  border: none !important;
+  transition: all 0.14s ease !important;
+  letter-spacing: -0.01em !important;
+  font-family: inherit !important;
+}
+
+.infi-btn-primary {
+  background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(79,70,229,0.4) !important;
+}
+
+.infi-btn-primary:hover { filter: brightness(1.08) !important; }
+
+.infi-btn-secondary {
+  background: rgba(255,255,255,0.05) !important;
+  color: #94A3B8 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.infi-btn-secondary:hover { background: rgba(255,255,255,0.08) !important; color: #F1F5F9 !important; }
+
+/* =====================================================================
+   5. YOUTUBE CLEAN HOME PORTAL
+===================================================================== */
+#infifocus-clean-portal {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+  padding: 48px 24px !important;
+  max-width: 760px !important;
+  margin: 0 auto 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+
+.infi-portal-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 5px 14px !important;
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5) !important;
+  border: 1px solid #6EE7B7 !important;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #059669 !important;
+}
+
+.infi-portal-badge svg {
+  width: 12px !important;
+  height: 12px !important;
+  stroke: #059669 !important;
+  fill: none !important;
+}
+
+.infi-portal-title {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  color: #0F172A !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.infi-portal-desc {
+  font-size: 14px !important;
+  color: #64748B !important;
+  text-align: center !important;
+  line-height: 1.65 !important;
+  max-width: 500px !important;
+  margin: 0 !important;
+}
+
+.infi-portal-search-form {
+  display: flex !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 520px !important;
+}
+
+.infi-portal-search-input {
+  flex: 1 !important;
+  padding: 12px 16px !important;
+  background: #fff !important;
+  border: 1.5px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #0F172A !important;
+  outline: none !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+  font-family: inherit !important;
+}
+
+.infi-portal-search-input:focus {
+  border-color: #6366F1 !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12) !important;
+}
+
+.infi-portal-search-btn {
+  padding: 12px 20px !important;
+  background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  transition: filter 0.14s !important;
+}
+
+.infi-portal-search-btn:hover { filter: brightness(1.07) !important; }
+
+.infi-portal-section-label {
+  align-self: flex-start !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: #94A3B8 !important;
+}
+
+.infi-portal-channels-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.infi-portal-channel-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px !important;
+  background: #fff !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 12px !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 4px rgba(15,23,42,0.05) !important;
+  transition: all 0.14s ease !important;
+  min-width: 0 !important;
+}
+
+.infi-portal-channel-card:hover {
+  border-color: #A5B4FC !important;
+  box-shadow: 0 4px 16px rgba(79,70,229,0.12) !important;
+  transform: translateY(-2px) !important;
+}
+
+.infi-portal-avatar {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+  color: #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  flex-shrink: 0 !important;
+}
+
+.infi-portal-name {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.infi-portal-handle {
+  font-size: 10px !important;
+  color: #94A3B8 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* =====================================================================
+   6. FLOATING ADD TO STUDY HUB BUTTON
+===================================================================== */
+#infifocus-float-add-btn {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483645 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif !important;
+}
+
+.float-btn-inner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 16px !important;
+  border-radius: 9999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25) !important;
+  transition: all 0.14s ease !important;
+  white-space: nowrap !important;
+}
+
+.float-btn-pending .float-btn-inner {
+  background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+  color: #fff !important;
+}
+
+.float-btn-approved .float-btn-inner {
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5) !important;
+  border: 1px solid #6EE7B7 !important;
+  color: #059669 !important;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.2) !important;
+}
+
+#infifocus-float-add-btn:hover .float-btn-inner {
+  transform: scale(1.03) !important;
+}
+
+#infifocus-float-add-btn svg {
+  flex-shrink: 0 !important;
+}
